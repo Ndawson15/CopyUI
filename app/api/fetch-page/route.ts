@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { chromium } from "playwright";
+import type { Browser } from "playwright-core";
+import { launchChromiumForFetch } from "@/lib/launch-chromium";
 import { assertSafePublicUrl } from "@/lib/ssrf";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 
@@ -31,9 +32,9 @@ export async function POST(req: Request) {
     );
   }
 
-  let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
+  let browser: Browser | undefined;
   try {
-    browser = await chromium.launch({ headless: true });
+    browser = await launchChromiumForFetch();
     const page = await browser.newPage();
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto(u.toString(), {
