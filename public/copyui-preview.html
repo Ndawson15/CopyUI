@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Tailwind v4 browser build: compiles utilities from classes in the live DOM (React preview). -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"
+    ></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      html {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      /*
+        Let small components keep intrinsic width (Tailwind classes apply as usual).
+        Column flex + align-items center prevents block children from stretching to full viewport width.
+      */
+      #root {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 100%;
+        padding: clamp(1rem, 3vw, 1.75rem);
+      }
+      /* Preserve component CSS: only constrain direct output, not every nested row */
+      #root > * {
+        flex: 0 0 auto;
+        max-width: 100%;
+      }
+      /* Match URL snapshot treatment: blue dotted frame around images */
+      #root img {
+        outline: 2px dotted #2563eb;
+        outline-offset: 2px;
+      }
+      #copyui-error {
+        display: none;
+        padding: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          monospace;
+        font-size: 12px;
+        color: #b91c1c;
+        white-space: pre-wrap;
+        border-top: 1px solid #fecaca;
+        background: #fef2f2;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="copyui-error"></div>
+    <script>
+      (function () {
+        var root = null;
+        function notifyParent(type, payload) {
+          if (window.parent) {
+            window.parent.postMessage(
+              Object.assign({ type: "COPYUI_" + type }, payload || {}),
+              "*",
+            );
+          }
+        }
+        function showError(message) {
+          var el = document.getElementById("copyui-error");
+          el.style.display = "block";
+          el.textContent = message;
+          notifyParent("ERROR", { message: message });
+        }
+        function clearError() {
+          var el = document.getElementById("copyui-error");
+          el.style.display = "none";
+          el.textContent = "";
+        }
+        window.addEventListener("message", function (ev) {
+          if (!ev.data || ev.data.type !== "COPYUI_RENDER") return;
+          var code = ev.data.code;
+          if (typeof code !== "string") return;
+          clearError();
+          if (!code.trim()) {
+            if (root) {
+              try {
+                root.render(null);
+              } catch (_) {}
+            }
+            notifyParent("SUCCESS", { html: "" });
+            return;
+          }
+          try {
+            var compiled = Babel.transform(code, { presets: ["react"] }).code;
+            var fn = new Function(
+              "React",
+              "ReactDOM",
+              compiled +
+                "\nreturn typeof __CopyUiDefault !== 'undefined' ? __CopyUiDefault : null;",
+            );
+            var Comp = fn(React, ReactDOM);
+            if (!Comp) {
+              throw new Error(
+                "Could not resolve default export. Use export default function Name() { ... }",
+              );
+            }
+            var mount = document.getElementById("root");
+            if (!root) root = ReactDOM.createRoot(mount);
+            root.render(React.createElement(Comp));
+            // Let @tailwindcss/browser observe new nodes/classes before we snapshot HTML for "Copy HTML".
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                var html = mount.innerHTML;
+                notifyParent("SUCCESS", { html: html });
+              });
+            });
+          } catch (e) {
+            var msg = e && e.message ? e.message : String(e);
+            showError(msg);
+            if (root) {
+              try {
+                root.render(null);
+              } catch (_) {}
+            }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

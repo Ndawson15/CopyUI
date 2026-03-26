@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200" role="img" aria-label="Image placeholder">
+  <rect width="320" height="200" fill="#f4f4f5"/>
+  <rect x="1" y="1" width="318" height="198" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+  <path fill="#a1a1aa" d="M120 68h80v64H120V68zm8 8v48h64V76h-64zm8 8h48v32h-48V84zm4 4v24h40v-24h-40z"/>
+  <text x="160" y="152" text-anchor="middle" fill="#71717a" font-family="ui-sans-serif,system-ui,sans-serif" font-size="13">Preview placeholder</text>
+</svg>
