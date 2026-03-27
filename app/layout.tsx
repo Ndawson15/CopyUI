@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CopyUI — Paste code or extract UI from the web",
+  title: "CopyUI — Extract from URL or Playground",
   description:
     "Paste a component or inspect a live website, preview it instantly, and copy usable code.",
 };

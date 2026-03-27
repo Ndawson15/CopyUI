@@ -7,7 +7,7 @@ import { RecentsDialog } from "@/components/workspace/recents-dialog";
 import { UrlWorkspace } from "@/components/workspace/url-workspace";
 
 export function Workspace() {
-  const [tab, setTab] = useState("paste");
+  const [tab, setTab] = useState("url");
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -19,16 +19,16 @@ export function Workspace() {
         <div className="flex shrink-0 flex-col gap-2 border-b border-border px-4 py-2 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <TabsList className="grid w-full max-w-md grid-cols-2 sm:w-auto">
             <TabsTrigger
-              value="paste"
-              title="Paste React or JSX and preview it in a sandboxed iframe."
-            >
-              Paste code
-            </TabsTrigger>
-            <TabsTrigger
               value="url"
               title="Load a page snapshot, hover to outline blocks, click to extract HTML as JSX."
             >
               Extract from URL
+            </TabsTrigger>
+            <TabsTrigger
+              value="paste"
+              title="Paste React or JSX and preview it in a sandboxed iframe."
+            >
+              Playground
             </TabsTrigger>
           </TabsList>
           <div className="flex justify-end sm:justify-start">
@@ -36,16 +36,16 @@ export function Workspace() {
           </div>
         </div>
         <TabsContent
-          value="paste"
-          className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden"
-        >
-          <PasteWorkspace />
-        </TabsContent>
-        <TabsContent
           value="url"
           className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden"
         >
           <UrlWorkspace />
+        </TabsContent>
+        <TabsContent
+          value="paste"
+          className="mt-0 flex min-h-0 flex-1 flex-col overflow-hidden data-[state=inactive]:hidden"
+        >
+          <PasteWorkspace />
         </TabsContent>
       </Tabs>
     </div>

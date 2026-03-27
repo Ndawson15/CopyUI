@@ -54,7 +54,7 @@ export function RecentsDialog({ onSwitchTab }: RecentsDialogProps) {
         </DialogHeader>
         {items.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            Nothing saved yet. Use Save or Copy (JSX / HTML / CSS) on Paste code
+            Nothing saved yet. Use Save or Copy (JSX / HTML / CSS) in Playground
             or Extract from URL to add an entry.
           </p>
         ) : (
@@ -74,8 +74,8 @@ export function RecentsDialog({ onSwitchTab }: RecentsDialogProps) {
                       title={
                         item.mode === "url" && item.sourceUrl
                           ? item.sourceUrl
-                          : item.mode === "paste"
-                            ? "Paste code"
+                          :                         item.mode === "paste"
+                            ? "Playground"
                             : undefined
                       }
                     >
@@ -83,7 +83,7 @@ export function RecentsDialog({ onSwitchTab }: RecentsDialogProps) {
                         ? item.sourceUrl
                         : item.mode === "url"
                           ? "From URL"
-                          : "Paste code"}
+                          : "Playground"}
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center justify-end gap-1">
